@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Save, Play, Users, Globe, FileJson, Plus, Trash2, Eye } from 'lucide-react';
 import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Textarea } from '../ui/textarea';
 import { Label } from '../ui/label';
 import { Card } from '../ui/card';
 import { Badge } from '../ui/badge';
@@ -10,6 +8,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { AgentConversationViewer } from '../agents/AgentConversationViewer';
 import { WorldController } from '../world/WorldController';
 import { ScrollArea } from '../ui/scroll-area';
+import { FormField } from '../shared/FormField';
+import { GradientButton } from '../shared/GradientButton';
+import { BORDERS } from '@/constants';
 
 interface PowerUserEditorProps {
   onBack: () => void;
@@ -82,7 +83,7 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
   return (
     <div className="max-w-7xl mx-auto">
       {/* Header */}
-      <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 border-orange-200">
+      <div className={`bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 ${BORDERS.orange}`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={onBack}>
@@ -106,13 +107,13 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
               <Save className="size-4 mr-2" />
               Save Draft
             </Button>
-            <Button
+            <GradientButton
               onClick={() => onComplete(gameData)}
-              className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800"
+              variant="orange"
+              icon={Play}
             >
-              <Play className="size-4 mr-2" />
               Test Game
-            </Button>
+            </GradientButton>
           </div>
         </div>
       </div>
@@ -120,7 +121,7 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Main Editor */}
         <div className="lg:col-span-2">
-          <Card className="p-6 border-2 border-orange-200">
+          <Card className={`p-6 border-2 ${BORDERS.orange}`}>
             <Tabs defaultValue="metadata">
               <TabsList className="grid grid-cols-4 mb-6">
                 <TabsTrigger value="metadata">Metadata</TabsTrigger>
@@ -131,25 +132,22 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
 
               {/* Metadata Tab */}
               <TabsContent value="metadata" className="space-y-6">
-                <div>
-                  <Label htmlFor="title">Game Title</Label>
-                  <Input
-                    id="title"
-                    value={gameData.title}
-                    onChange={(e) => setGameData({ ...gameData, title: e.target.value })}
-                    className="border-orange-200"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="description">Description</Label>
-                  <Textarea
-                    id="description"
-                    value={gameData.description}
-                    onChange={(e) => setGameData({ ...gameData, description: e.target.value })}
-                    rows={6}
-                    className="border-orange-200"
-                  />
-                </div>
+                <FormField
+                  label="Game Title"
+                  id="title"
+                  value={gameData.title}
+                  onChange={(value) => setGameData({ ...gameData, title: value })}
+                  inputClassName={BORDERS.orange}
+                />
+                <FormField
+                  label="Description"
+                  id="description"
+                  type="textarea"
+                  value={gameData.description}
+                  onChange={(value) => setGameData({ ...gameData, description: value })}
+                  rows={6}
+                  inputClassName={BORDERS.orange}
+                />
                 <div className="bg-orange-50 p-4 rounded-xl">
                   <h4 className="font-bold text-orange-900 mb-2">Project Stats</h4>
                   <div className="grid grid-cols-3 gap-4 text-sm">
@@ -182,10 +180,9 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
               <TabsContent value="agents" className="space-y-4">
                 <div className="flex items-center justify-between">
                   <Label>AI Agents ({gameData.agents.length})</Label>
-                  <Button onClick={addAgent} size="sm" className="bg-green-600 hover:bg-green-700">
-                    <Plus className="size-4 mr-2" />
+                  <GradientButton onClick={addAgent} size="sm" variant="green" icon={Plus}>
                     New Agent
-                  </Button>
+                  </GradientButton>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -195,8 +192,8 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
                       onClick={() => setActiveAgent(agent)}
                       className={`p-4 border-2 rounded-xl cursor-pointer transition-all ${
                         activeAgent?.id === agent.id
-                          ? 'border-green-400 bg-green-50'
-                          : 'border-gray-200 hover:border-green-200'
+                          ? `${BORDERS.green} bg-green-50`
+                          : `border-gray-200 hover:${BORDERS.green}`
                       }`}
                     >
                       <div className="flex items-start justify-between mb-2">
@@ -223,57 +220,55 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
                 </div>
 
                 {activeAgent && (
-                  <Card className="p-6 bg-green-50 border-2 border-green-200">
+                  <Card className={`p-6 bg-green-50 border-2 ${BORDERS.green}`}>
                     <h4 className="font-bold text-green-900 mb-4">Editing: {activeAgent.name}</h4>
                     <div className="space-y-4">
                       <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <Label>Name</Label>
-                          <Input
-                            value={activeAgent.name}
-                            onChange={(e) => updateAgent(activeAgent.id, { name: e.target.value })}
-                            className="border-green-300"
-                          />
-                        </div>
-                        <div>
-                          <Label>Role</Label>
-                          <Input
-                            value={activeAgent.role}
-                            onChange={(e) => updateAgent(activeAgent.id, { role: e.target.value })}
-                            className="border-green-300"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <Label>Personality Traits</Label>
-                        <Textarea
-                          value={activeAgent.personality}
-                          onChange={(e) => updateAgent(activeAgent.id, { personality: e.target.value })}
-                          rows={3}
-                          className="border-green-300"
-                          placeholder="Describe personality, quirks, speech patterns..."
+                        <FormField
+                          label="Name"
+                          id="agent-name"
+                          value={activeAgent.name}
+                          onChange={(value) => updateAgent(activeAgent.id, { name: value })}
+                          inputClassName="border-green-300"
+                        />
+                        <FormField
+                          label="Role"
+                          id="agent-role"
+                          value={activeAgent.role}
+                          onChange={(value) => updateAgent(activeAgent.id, { role: value })}
+                          inputClassName="border-green-300"
                         />
                       </div>
-                      <div>
-                        <Label>Goals & Motivations</Label>
-                        <Textarea
-                          value={activeAgent.goal}
-                          onChange={(e) => updateAgent(activeAgent.id, { goal: e.target.value })}
-                          rows={3}
-                          className="border-green-300"
-                          placeholder="What does this agent want to achieve?"
-                        />
-                      </div>
-                      <div>
-                        <Label>Knowledge Base</Label>
-                        <Textarea
-                          value={activeAgent.knowledge}
-                          onChange={(e) => updateAgent(activeAgent.id, { knowledge: e.target.value })}
-                          rows={4}
-                          className="border-green-300"
-                          placeholder="What does this agent know? History, secrets, information..."
-                        />
-                      </div>
+                      <FormField
+                        label="Personality Traits"
+                        id="agent-personality"
+                        type="textarea"
+                        value={activeAgent.personality}
+                        onChange={(value) => updateAgent(activeAgent.id, { personality: value })}
+                        rows={3}
+                        inputClassName="border-green-300"
+                        placeholder="Describe personality, quirks, speech patterns..."
+                      />
+                      <FormField
+                        label="Goals & Motivations"
+                        id="agent-goal"
+                        type="textarea"
+                        value={activeAgent.goal}
+                        onChange={(value) => updateAgent(activeAgent.id, { goal: value })}
+                        rows={3}
+                        inputClassName="border-green-300"
+                        placeholder="What does this agent want to achieve?"
+                      />
+                      <FormField
+                        label="Knowledge Base"
+                        id="agent-knowledge"
+                        type="textarea"
+                        value={activeAgent.knowledge}
+                        onChange={(value) => updateAgent(activeAgent.id, { knowledge: value })}
+                        rows={4}
+                        inputClassName="border-green-300"
+                        placeholder="What does this agent know? History, secrets, information..."
+                      />
                     </div>
                   </Card>
                 )}
@@ -283,15 +278,14 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
               <TabsContent value="locations" className="space-y-4">
                 <div className="flex items-center justify-between">
                   <Label>Locations ({gameData.locations.length})</Label>
-                  <Button onClick={addLocation} size="sm" className="bg-blue-600 hover:bg-blue-700">
-                    <Plus className="size-4 mr-2" />
+                  <GradientButton onClick={addLocation} size="sm" variant="blue" icon={Plus}>
                     New Location
-                  </Button>
+                  </GradientButton>
                 </div>
 
                 <div className="space-y-3">
                   {gameData.locations.map((location) => (
-                    <div key={location.id} className="p-4 bg-blue-50 border-2 border-blue-200 rounded-xl">
+                    <div key={location.id} className={`p-4 bg-blue-50 border-2 ${BORDERS.blue} rounded-xl`}>
                       <div className="flex items-center justify-between mb-2">
                         <h4 className="font-bold text-blue-900">{location.name}</h4>
                         <Button
@@ -326,7 +320,7 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
         {/* Sidebar - Preview */}
         <div className="lg:col-span-1">
           {showPreview && (
-            <Card className="p-6 border-2 border-purple-200 sticky top-24">
+            <Card className={`p-6 border-2 ${BORDERS.purple} sticky top-24`}>
               <h4 className="font-bold text-purple-900 mb-4">Live Preview</h4>
               {gameData.agents.length >= 2 ? (
                 <AgentConversationViewer agents={gameData.agents} world={gameData.world} />
@@ -340,7 +334,7 @@ export function PowerUserEditor({ onBack, onComplete }: PowerUserEditorProps) {
           )}
 
           {!showPreview && (
-            <Card className="p-6 border-2 border-orange-200 sticky top-24">
+            <Card className={`p-6 border-2 ${BORDERS.orange} sticky top-24`}>
               <h4 className="font-bold text-orange-900 mb-4">Quick Tips</h4>
               <div className="space-y-4 text-sm">
                 <div className="p-3 bg-orange-50 rounded-lg">

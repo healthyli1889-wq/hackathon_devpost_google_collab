@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Sparkles, Users, MapPin, Zap } from 'lucide-react';
 import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Textarea } from '../ui/textarea';
 import { Label } from '../ui/label';
 import { Card } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Progress } from '../ui/progress';
 import { AgentConversationViewer } from '../agents/AgentConversationViewer';
 import { WorldController } from '../world/WorldController';
+import { FormField } from '../shared/FormField';
+import { AgentForm } from '../shared/AgentForm';
+import { GradientButton } from '../shared/GradientButton';
+import { BORDERS, SECTION_COLORS, WIZARD_STEPS } from '@/constants';
 
 interface CreateGameWizardProps {
   onBack: () => void;
@@ -38,7 +40,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
 
   const [showAgentConversation, setShowAgentConversation] = useState(false);
 
-  const totalSteps = 5;
+  const totalSteps = WIZARD_STEPS.length;
   const progress = (step / totalSteps) * 100;
 
   const updateGameData = (field: string, value: any) => {
@@ -59,7 +61,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
   return (
     <div className="max-w-5xl mx-auto">
       {/* Progress Header */}
-      <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 border-purple-200">
+      <div className={`bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 ${BORDERS.purple}`}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={onBack}>
@@ -78,54 +80,49 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Main Content */}
         <div className="lg:col-span-2">
-          <Card className="p-8 border-2 border-purple-200">
+          <Card className={`p-8 border-2 ${BORDERS.purple}`}>
             {/* Step 1: Game Basics */}
             {step === 1 && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-purple-100 p-3 rounded-xl">
+                  <div className={`${SECTION_COLORS.step1.bg} p-3 rounded-xl`}>
                     <Sparkles className="size-6 text-purple-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-purple-900">Game Basics</h3>
+                    <h3 className={`text-xl font-bold ${SECTION_COLORS.step1.text}`}>Game Basics</h3>
                     <p className="text-sm text-muted-foreground">Tell us about your game idea</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="title">Game Title</Label>
-                    <Input
-                      id="title"
-                      placeholder="The Mystery of the Lost Temple"
-                      value={gameData.title}
-                      onChange={(e) => updateGameData('title', e.target.value)}
-                      className="border-purple-200 focus:border-purple-400"
-                    />
-                  </div>
+                  <FormField
+                    label="Game Title"
+                    id="title"
+                    placeholder="The Mystery of the Lost Temple"
+                    value={gameData.title}
+                    onChange={(value) => updateGameData('title', value)}
+                    inputClassName={BORDERS.purple}
+                  />
 
-                  <div>
-                    <Label htmlFor="description">Brief Description</Label>
-                    <Textarea
-                      id="description"
-                      placeholder="A thrilling adventure where you explore ancient ruins and solve puzzles..."
-                      value={gameData.description}
-                      onChange={(e) => updateGameData('description', e.target.value)}
-                      rows={4}
-                      className="border-purple-200 focus:border-purple-400"
-                    />
-                  </div>
+                  <FormField
+                    label="Brief Description"
+                    id="description"
+                    type="textarea"
+                    placeholder="A thrilling adventure where you explore ancient ruins and solve puzzles..."
+                    value={gameData.description}
+                    onChange={(value) => updateGameData('description', value)}
+                    rows={4}
+                    inputClassName={BORDERS.purple}
+                  />
 
-                  <div>
-                    <Label htmlFor="genre">Genre</Label>
-                    <Input
-                      id="genre"
-                      placeholder="Mystery, Fantasy, Sci-Fi, Horror, etc."
-                      value={gameData.genre}
-                      onChange={(e) => updateGameData('genre', e.target.value)}
-                      className="border-purple-200 focus:border-purple-400"
-                    />
-                  </div>
+                  <FormField
+                    label="Genre"
+                    id="genre"
+                    placeholder="Mystery, Fantasy, Sci-Fi, Horror, etc."
+                    value={gameData.genre}
+                    onChange={(value) => updateGameData('genre', value)}
+                    inputClassName={BORDERS.purple}
+                  />
                 </div>
               </div>
             )}
@@ -134,11 +131,11 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
             {step === 2 && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-orange-100 p-3 rounded-xl">
+                  <div className={`${SECTION_COLORS.step2.bg} p-3 rounded-xl`}>
                     <Zap className="size-6 text-orange-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-orange-900">Game Mechanics</h3>
+                    <h3 className={`text-xl font-bold ${SECTION_COLORS.step2.text}`}>Game Mechanics</h3>
                     <p className="text-sm text-muted-foreground">What gameplay features do you want?</p>
                   </div>
                 </div>
@@ -200,11 +197,11 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
             {step === 3 && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-blue-100 p-3 rounded-xl">
+                  <div className={`${SECTION_COLORS.step3.bg} p-3 rounded-xl`}>
                     <MapPin className="size-6 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-blue-900">World Settings</h3>
+                    <h3 className={`text-xl font-bold ${SECTION_COLORS.step3.text}`}>World Settings</h3>
                     <p className="text-sm text-muted-foreground">Define your game world</p>
                   </div>
                 </div>
@@ -221,11 +218,11 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
             {step === 4 && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-green-100 p-3 rounded-xl">
+                  <div className={`${SECTION_COLORS.step4.bg} p-3 rounded-xl`}>
                     <Users className="size-6 text-green-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-green-900">AI Agents (Characters)</h3>
+                    <h3 className={`text-xl font-bold ${SECTION_COLORS.step4.text}`}>AI Agents (Characters)</h3>
                     <p className="text-sm text-muted-foreground">Create characters that will live in your world</p>
                   </div>
                 </div>
@@ -268,17 +265,17 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
             {step === 5 && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-purple-100 p-3 rounded-xl">
+                  <div className={`${SECTION_COLORS.step5.bg} p-3 rounded-xl`}>
                     <Check className="size-6 text-purple-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-purple-900">Review & Generate</h3>
+                    <h3 className={`text-xl font-bold ${SECTION_COLORS.step5.text}`}>Review & Generate</h3>
                     <p className="text-sm text-muted-foreground">Your game is ready!</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="bg-purple-50 p-6 border-2 border-purple-200 rounded-xl">
+                  <div className={`bg-purple-50 p-6 border-2 ${BORDERS.purple} rounded-xl`}>
                     <h4 className="font-bold text-purple-900 mb-2">{gameData.title || 'Untitled Game'}</h4>
                     <p className="text-sm text-muted-foreground mb-4">{gameData.description}</p>
                     <div className="flex flex-wrap gap-2">
@@ -308,21 +305,23 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
                 Previous
               </Button>
               {step < totalSteps ? (
-                <Button
+                <GradientButton
                   onClick={() => setStep((s) => s + 1)}
-                  className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
+                  variant="purple"
+                  icon={ArrowRight}
+                  iconPosition="right"
                 >
                   Next
-                  <ArrowRight className="size-4 ml-2" />
-                </Button>
+                </GradientButton>
               ) : (
-                <Button
+                <GradientButton
                   onClick={handleComplete}
-                  className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800"
+                  variant="green"
+                  icon={Sparkles}
+                  iconPosition="right"
                 >
                   Start Playing
-                  <Sparkles className="size-4 ml-2" />
-                </Button>
+                </GradientButton>
               )}
             </div>
           </Card>
@@ -335,78 +334,6 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
           )}
         </div>
       </div>
-    </div>
-  );
-}
-
-function AgentForm({ onAddAgent }: { onAddAgent: (agent: any) => void }) {
-  const [agent, setAgent] = useState({
-    name: '',
-    role: '',
-    personality: '',
-    goal: '',
-  });
-
-  const handleSubmit = () => {
-    if (agent.name && agent.role) {
-      onAddAgent(agent);
-      setAgent({ name: '', role: '', personality: '', goal: '' });
-    }
-  };
-
-  return (
-    <div className="space-y-4 p-4 bg-green-50 border-2 border-green-200 rounded-xl">
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <Label htmlFor="agentName">Agent Name</Label>
-          <Input
-            id="agentName"
-            placeholder="Detective Smith"
-            value={agent.name}
-            onChange={(e) => setAgent({ ...agent, name: e.target.value })}
-            className="border-green-300"
-          />
-        </div>
-        <div>
-          <Label htmlFor="agentRole">Role</Label>
-          <Input
-            id="agentRole"
-            placeholder="Investigator"
-            value={agent.role}
-            onChange={(e) => setAgent({ ...agent, role: e.target.value })}
-            className="border-green-300"
-          />
-        </div>
-      </div>
-      <div>
-        <Label htmlFor="agentPersonality">Personality</Label>
-        <Textarea
-          id="agentPersonality"
-          placeholder="Brave, curious, skeptical of authority..."
-          value={agent.personality}
-          onChange={(e) => setAgent({ ...agent, personality: e.target.value })}
-          rows={2}
-          className="border-green-300"
-        />
-      </div>
-      <div>
-        <Label htmlFor="agentGoal">Goal</Label>
-        <Input
-          id="agentGoal"
-          placeholder="Solve the mystery"
-          value={agent.goal}
-          onChange={(e) => setAgent({ ...agent, goal: e.target.value })}
-          className="border-green-300"
-        />
-      </div>
-      <Button
-        onClick={handleSubmit}
-        disabled={!agent.name || !agent.role}
-        className="w-full bg-green-600 hover:bg-green-700"
-      >
-        <Users className="size-4 mr-2" />
-        Add Agent
-      </Button>
     </div>
   );
 }

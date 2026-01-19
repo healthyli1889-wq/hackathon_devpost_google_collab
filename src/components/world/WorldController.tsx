@@ -1,9 +1,8 @@
 import React from 'react';
 import { Globe, Clock, Palette, ScrollText } from 'lucide-react';
-import { Label } from '../ui/label';
-import { Input } from '../ui/input';
-import { Textarea } from '../ui/textarea';
 import { Card } from '../ui/card';
+import { FormField } from '../shared/FormField';
+import { ICON_COLORS, BORDERS } from '@/constants';
 
 interface WorldControllerProps {
   world: {
@@ -33,87 +32,70 @@ export function WorldController({ world, onChange, mode = 'simple' }: WorldContr
 
       <div className="space-y-5">
         {/* Setting */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Globe className="size-4 text-blue-600" />
-            <Label htmlFor="setting">Setting / Location</Label>
-          </div>
-          <Input
-            id="setting"
-            placeholder="e.g., Victorian London, Space Station Omega, Ancient Egypt"
-            value={world.setting}
-            onChange={(e) => updateWorld('setting', e.target.value)}
-            className="border-blue-200"
-          />
-          {mode === 'simple' && (
-            <p className="text-xs text-muted-foreground mt-1">Where does your story take place?</p>
-          )}
-        </div>
+        <FormField
+          id="setting"
+          label="Setting / Location"
+          icon={Globe}
+          iconColor={ICON_COLORS.setting}
+          placeholder="e.g., Victorian London, Space Station Omega, Ancient Egypt"
+          value={world.setting}
+          onChange={(value) => updateWorld('setting', value)}
+          inputClassName={BORDERS.blue}
+          helpText={mode === 'simple' ? 'Where does your story take place?' : undefined}
+        />
 
         {/* Time Period */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Clock className="size-4 text-green-600" />
-            <Label htmlFor="timePeriod">Time Period</Label>
-          </div>
-          <Input
-            id="timePeriod"
-            placeholder="e.g., 1885, Year 2247, Medieval Era"
-            value={world.timePeriod}
-            onChange={(e) => updateWorld('timePeriod', e.target.value)}
-            className="border-green-200"
-          />
-          {mode === 'simple' && (
-            <p className="text-xs text-muted-foreground mt-1">When does your story happen?</p>
-          )}
-        </div>
+        <FormField
+          id="timePeriod"
+          label="Time Period"
+          icon={Clock}
+          iconColor={ICON_COLORS.time}
+          placeholder="e.g., 1885, Year 2247, Medieval Era"
+          value={world.timePeriod}
+          onChange={(value) => updateWorld('timePeriod', value)}
+          inputClassName={BORDERS.green}
+          helpText={mode === 'simple' ? 'When does your story happen?' : undefined}
+        />
 
         {/* Tone */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Palette className="size-4 text-purple-600" />
-            <Label htmlFor="tone">Tone / Atmosphere</Label>
-          </div>
-          <Input
-            id="tone"
-            placeholder="e.g., Dark and mysterious, Lighthearted comedy, Tense thriller"
-            value={world.tone}
-            onChange={(e) => updateWorld('tone', e.target.value)}
-            className="border-purple-200"
-          />
-          {mode === 'simple' && (
-            <p className="text-xs text-muted-foreground mt-1">What's the mood of your game?</p>
-          )}
-        </div>
+        <FormField
+          id="tone"
+          label="Tone / Atmosphere"
+          icon={Palette}
+          iconColor={ICON_COLORS.tone}
+          placeholder="e.g., Dark and mysterious, Lighthearted comedy, Tense thriller"
+          value={world.tone}
+          onChange={(value) => updateWorld('tone', value)}
+          inputClassName={BORDERS.purple}
+          helpText={mode === 'simple' ? "What's the mood of your game?" : undefined}
+        />
 
         {/* Rules */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <ScrollText className="size-4 text-orange-600" />
-            <Label htmlFor="rules">World Rules & Constraints</Label>
-          </div>
-          <Textarea
-            id="rules"
-            placeholder={
-              mode === 'advanced'
-                ? 'Define physics, magic systems, technology level, social rules, etc.'
-                : 'e.g., Magic exists but is rare, Technology is steam-powered, Society is strictly hierarchical'
-            }
-            value={world.rules}
-            onChange={(e) => updateWorld('rules', e.target.value)}
-            rows={mode === 'advanced' ? 6 : 4}
-            className="border-orange-200"
-          />
-          {mode === 'simple' && (
-            <p className="text-xs text-muted-foreground mt-1">
-              What rules govern your world? What's possible or impossible?
-            </p>
-          )}
-        </div>
+        <FormField
+          id="rules"
+          label="World Rules & Constraints"
+          type="textarea"
+          icon={ScrollText}
+          iconColor={ICON_COLORS.rules}
+          placeholder={
+            mode === 'advanced'
+              ? 'Define physics, magic systems, technology level, social rules, etc.'
+              : 'e.g., Magic exists but is rare, Technology is steam-powered, Society is strictly hierarchical'
+          }
+          value={world.rules}
+          onChange={(value) => updateWorld('rules', value)}
+          rows={mode === 'advanced' ? 6 : 4}
+          inputClassName={BORDERS.orange}
+          helpText={
+            mode === 'simple'
+              ? "What rules govern your world? What's possible or impossible?"
+              : undefined
+          }
+        />
       </div>
 
       {mode === 'advanced' && (
-        <Card className="p-4 bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200">
+        <Card className={`p-4 bg-gradient-to-br from-blue-50 to-purple-50 border-2 ${BORDERS.blue}`}>
           <h4 className="font-bold text-blue-900 mb-2">World Controller Tips</h4>
           <ul className="text-sm space-y-1 text-muted-foreground">
             <li>• Be specific about what's possible in your world</li>
