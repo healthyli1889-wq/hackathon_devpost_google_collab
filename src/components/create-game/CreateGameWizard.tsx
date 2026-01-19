@@ -21,8 +21,12 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
     title: '',
     description: '',
     genre: '',
-    mechanics: '',
-    mechanicsFeedback: '',
+    mechanics: {
+      combatEnabled: false,
+      inventoryEnabled: true,
+      dialogueHeavy: true,
+      explorationEnabled: true,
+    },
     world: {
       setting: '',
       timePeriod: '',
@@ -55,18 +59,18 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
   return (
     <div className="max-w-5xl mx-auto">
       {/* Progress Header */}
-      <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 border-orange-200">
+      <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 border-purple-200">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={onBack}>
               <ArrowLeft className="size-4" />
             </Button>
             <div>
-              <h2 className="text-xl font-bold text-orange-900">Quick Create Wizard</h2>
+              <h2 className="text-xl font-bold text-purple-900">Quick Create Wizard</h2>
               <p className="text-sm text-muted-foreground">Step {step} of {totalSteps}</p>
             </div>
           </div>
-          <Badge className="bg-orange-100 text-orange-700">Regular User Mode</Badge>
+          <Badge className="bg-purple-100 text-purple-700">Regular User Mode</Badge>
         </div>
         <Progress value={progress} className="h-2" />
       </div>
@@ -74,16 +78,16 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Main Content */}
         <div className="lg:col-span-2">
-          <Card className="p-8 border-2 border-orange-200">
+          <Card className="p-8 border-2 border-purple-200">
             {/* Step 1: Game Basics */}
             {step === 1 && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-orange-100 p-3 rounded-xl">
-                    <Sparkles className="size-6 text-orange-600" />
+                  <div className="bg-purple-100 p-3 rounded-xl">
+                    <Sparkles className="size-6 text-purple-600" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-orange-900">Game Basics</h3>
+                    <h3 className="text-xl font-bold text-purple-900">Game Basics</h3>
                     <p className="text-sm text-muted-foreground">Tell us about your game idea</p>
                   </div>
                 </div>
@@ -96,7 +100,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
                       placeholder="The Mystery of the Lost Temple"
                       value={gameData.title}
                       onChange={(e) => updateGameData('title', e.target.value)}
-                      className="border-orange-200 focus:border-orange-400"
+                      className="border-purple-200 focus:border-purple-400"
                     />
                   </div>
 
@@ -108,7 +112,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
                       value={gameData.description}
                       onChange={(e) => updateGameData('description', e.target.value)}
                       rows={4}
-                      className="border-orange-200 focus:border-orange-400"
+                      className="border-purple-200 focus:border-purple-400"
                     />
                   </div>
 
@@ -119,7 +123,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
                       placeholder="Mystery, Fantasy, Sci-Fi, Horror, etc."
                       value={gameData.genre}
                       onChange={(e) => updateGameData('genre', e.target.value)}
-                      className="border-orange-200 focus:border-orange-400"
+                      className="border-purple-200 focus:border-purple-400"
                     />
                   </div>
                 </div>
@@ -141,64 +145,53 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
 
                 <div className="bg-blue-50 p-4 rounded-xl mb-6">
                   <p className="text-sm text-blue-900">
-                    <strong>What are game mechanics?</strong> These are the rules and systems that define how players interact with your game. Describe the gameplay features you envision.
+                    <strong>What are game mechanics?</strong> These are the rules and systems that define how players interact with your game. Choose the features that fit your story.
                   </p>
                 </div>
 
                 <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="mechanics">Describe Your Game Mechanics</Label>
-                    <Textarea
-                      id="mechanics"
-                      placeholder="e.g., Players can explore freely, engage in turn-based combat, collect items, talk to NPCs, solve puzzles..."
-                      value={gameData.mechanics}
-                      onChange={(e) => {
-                        updateGameData('mechanics', e.target.value);
-                        // Generate feedback when user types
-                        if (e.target.value.length > 20) {
-                          setTimeout(() => {
-                            updateGameData('mechanicsFeedback', generateMechanicsFeedback(e.target.value));
-                          }, 500);
-                        } else {
-                          updateGameData('mechanicsFeedback', '');
-                        }
-                      }}
-                      rows={6}
-                      className="border-orange-200 focus:border-orange-400"
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Describe what players can do in your game. Be as detailed or broad as you like.
-                    </p>
-                  </div>
-
-                  {gameData.mechanicsFeedback && (
-                    <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-xl border-2 border-cyan-200">
-                      <div className="flex items-start gap-3">
-                        <div className="bg-cyan-500 rounded-lg p-2">
-                          <Sparkles className="size-5 text-white" />
+                  {[
+                    { key: 'combatEnabled', label: 'Combat System', description: 'Players can fight enemies and engage in battles' },
+                    { key: 'inventoryEnabled', label: 'Inventory Management', description: 'Players can collect and use items' },
+                    { key: 'dialogueHeavy', label: 'Dialogue-Heavy', description: 'Focus on conversations and character interactions' },
+                    { key: 'explorationEnabled', label: 'Exploration', description: 'Players can freely explore the world' },
+                  ].map((mechanic) => (
+                    <div
+                      key={mechanic.key}
+                      onClick={() =>
+                        setGameData((prev) => ({
+                          ...prev,
+                          mechanics: {
+                            ...prev.mechanics,
+                            [mechanic.key]: !prev.mechanics[mechanic.key as keyof typeof prev.mechanics],
+                          },
+                        }))
+                      }
+                      className={`p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                        gameData.mechanics[mechanic.key as keyof typeof gameData.mechanics]
+                          ? 'border-purple-400 bg-purple-50'
+                          : 'border-gray-200 hover:border-purple-200'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <h4 className="font-bold text-purple-900">{mechanic.label}</h4>
+                          <p className="text-sm text-muted-foreground">{mechanic.description}</p>
                         </div>
-                        <div className="flex-1">
-                          <h4 className="font-bold text-cyan-900 mb-2">AI Feedback</h4>
-                          <p className="text-sm text-cyan-900">{gameData.mechanicsFeedback}</p>
+                        <div
+                          className={`w-6 h-6 rounded-md border-2 flex items-center justify-center ${
+                            gameData.mechanics[mechanic.key as keyof typeof gameData.mechanics]
+                              ? 'bg-purple-600 border-purple-600'
+                              : 'border-gray-300'
+                          }`}
+                        >
+                          {gameData.mechanics[mechanic.key as keyof typeof gameData.mechanics] && (
+                            <Check className="size-4 text-white" />
+                          )}
                         </div>
                       </div>
                     </div>
-                  )}
-
-                  <div className="bg-amber-50 p-4 rounded-xl border border-amber-200">
-                    <h4 className="font-bold text-amber-900 mb-2">💡 Examples</h4>
-                    <div className="space-y-2 text-sm">
-                      <p className="text-amber-900">
-                        <strong>Exploration focus:</strong> "Players explore an open world, discover hidden locations, and uncover secrets through environmental storytelling."
-                      </p>
-                      <p className="text-amber-900">
-                        <strong>Dialogue-driven:</strong> "Heavy focus on conversations. Player choices in dialogue affect relationships and story outcomes."
-                      </p>
-                      <p className="text-amber-900">
-                        <strong>Combat-oriented:</strong> "Real-time combat system with dodging, blocking, and special abilities. Players fight enemies and bosses."
-                      </p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -317,7 +310,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
               {step < totalSteps ? (
                 <Button
                   onClick={() => setStep((s) => s + 1)}
-                  className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
+                  className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
                 >
                   Next
                   <ArrowRight className="size-4 ml-2" />
@@ -325,7 +318,7 @@ export function CreateGameWizard({ onBack, onComplete }: CreateGameWizardProps) 
               ) : (
                 <Button
                   onClick={handleComplete}
-                  className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
+                  className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800"
                 >
                   Start Playing
                   <Sparkles className="size-4 ml-2" />
@@ -416,19 +409,4 @@ function AgentForm({ onAddAgent }: { onAddAgent: (agent: any) => void }) {
       </Button>
     </div>
   );
-}
-
-function generateMechanicsFeedback(mechanics: string): string {
-  // Simple AI feedback generation
-  if (mechanics.includes('exploration')) {
-    return 'Great! Exploration is a key feature that can make your game engaging and immersive.';
-  } else if (mechanics.includes('combat')) {
-    return 'Combat adds a dynamic element to your game. Consider adding different types of enemies and abilities.';
-  } else if (mechanics.includes('dialogue')) {
-    return 'Dialogue-driven games can create deep, emotional connections with players. Think about branching storylines and character development.';
-  } else if (mechanics.includes('puzzles')) {
-    return 'Puzzles are a fun way to challenge players and keep them engaged. Consider different types of puzzles to fit your game world.';
-  } else {
-    return 'Your mechanics sound interesting! Consider adding more details to make them more specific.';
-  }
 }

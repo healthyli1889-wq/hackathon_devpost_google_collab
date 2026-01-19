@@ -104,13 +104,13 @@ export function AgentConversationViewer({ agents, world }: AgentConversationView
   };
 
   return (
-    <Card className="border-2 border-orange-200 overflow-hidden">
-      <div className="bg-gradient-to-r from-orange-600 to-red-600 p-4 text-white">
+    <Card className="border-2 border-purple-200 overflow-hidden">
+      <div className="bg-gradient-to-r from-purple-600 to-blue-600 p-4 text-white">
         <div className="flex items-center gap-2 mb-1">
           <MessageCircle className="size-5" />
           <h4 className="font-bold">Agent Conversation</h4>
         </div>
-        <p className="text-sm text-orange-100">Live preview of AI agents interacting</p>
+        <p className="text-sm text-purple-100">Live preview of AI agents interacting</p>
       </div>
 
       <ScrollArea className="h-[500px] p-4">
@@ -154,7 +154,7 @@ export function AgentConversationViewer({ agents, world }: AgentConversationView
         </div>
       </ScrollArea>
 
-      <div className="border-t bg-orange-50 p-3">
+      <div className="border-t bg-purple-50 p-3">
         <p className="text-xs text-muted-foreground text-center">
           <Sparkles className="size-3 inline mr-1" />
           Agents interact autonomously based on their personalities and goals

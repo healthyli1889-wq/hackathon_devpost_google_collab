@@ -84,15 +84,15 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
   return (
     <div className="max-w-6xl mx-auto">
       {/* Header */}
-      <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 border-orange-200">
+      <div className="bg-white rounded-2xl p-6 mb-6 shadow-lg border-2 border-purple-200">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-2xl font-bold text-orange-900">Your Game Library</h2>
+            <h2 className="text-2xl font-bold text-purple-900">Your Game Library</h2>
             <p className="text-muted-foreground">Browse and play your saved games</p>
           </div>
           <Button
             onClick={onCreateNew}
-            className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
+            className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
           >
             <Plus className="size-4 mr-2" />
             Create New Game
@@ -102,20 +102,20 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
           placeholder="Search games by title, genre, or description..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="border-orange-200"
+          className="border-purple-200"
         />
       </div>
 
       {/* Games Grid */}
       <div className="grid md:grid-cols-2 gap-6">
         {filteredGames.map((game) => (
-          <Card key={game.id} className="overflow-hidden border-2 border-orange-200 hover:border-orange-400 transition-all hover:shadow-lg">
+          <Card key={game.id} className="overflow-hidden border-2 border-purple-200 hover:border-purple-400 transition-all hover:shadow-lg">
             {/* Game Header */}
-            <div className="bg-gradient-to-r from-orange-600 to-red-600 p-6 text-white">
+            <div className="bg-gradient-to-r from-purple-600 to-blue-600 p-6 text-white">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
                   <h3 className="text-xl font-bold mb-1">{game.title}</h3>
-                  <p className="text-orange-100 text-sm">{game.description}</p>
+                  <p className="text-purple-100 text-sm">{game.description}</p>
                 </div>
                 <Badge className="bg-white/20 backdrop-blur">{game.genre}</Badge>
               </div>
@@ -126,14 +126,14 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
               {/* World Info */}
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="flex items-start gap-2">
-                  <MapPin className="size-4 text-orange-600 mt-0.5" />
+                  <MapPin className="size-4 text-blue-600 mt-0.5" />
                   <div>
                     <p className="text-muted-foreground">Setting</p>
                     <p className="font-semibold">{game.world.setting}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Clock className="size-4 text-red-600 mt-0.5" />
+                  <Clock className="size-4 text-green-600 mt-0.5" />
                   <div>
                     <p className="text-muted-foreground">Time Period</p>
                     <p className="font-semibold">{game.world.timePeriod}</p>
@@ -144,8 +144,8 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
               {/* Agents */}
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <Users className="size-4 text-orange-600" />
-                  <span className="text-sm font-semibold text-orange-900">
+                  <Users className="size-4 text-purple-600" />
+                  <span className="text-sm font-semibold text-purple-900">
                     {game.agents.length} AI Agents
                   </span>
                 </div>
@@ -175,7 +175,7 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
               <div className="flex gap-2 pt-2">
                 <Button
                   onClick={() => onSelectGame(game)}
-                  className="flex-1 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
+                  className="flex-1 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
                 >
                   <Play className="size-4 mr-2" />
                   Play Game
@@ -191,16 +191,16 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
 
       {filteredGames.length === 0 && (
         <div className="text-center py-16">
-          <div className="bg-orange-100 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Play className="size-10 text-orange-600" />
+          <div className="bg-purple-100 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Play className="size-10 text-purple-600" />
           </div>
-          <h3 className="text-xl font-bold text-orange-900 mb-2">No games found</h3>
+          <h3 className="text-xl font-bold text-purple-900 mb-2">No games found</h3>
           <p className="text-muted-foreground mb-6">
             {searchQuery ? 'Try adjusting your search query' : 'Create your first game to get started'}
           </p>
           <Button
             onClick={onCreateNew}
-            className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700"
+            className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800"
           >
             <Plus className="size-4 mr-2" />
             Create New Game
