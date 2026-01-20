@@ -1,0 +1,750 @@
+openapi: 3.0.3
+info:
+  title: TextVerse Studio API
+  version: 1.0.0
+  description: API for AI Agent-Powered Interactive Fiction Platform
+
+servers:
+  - url: /api/v1
+    description: Main API server
+
+paths:
+  # ========== GAMES ==========
+  /games:
+    get:
+      summary: List user's games
+      operationId: listGames
+      tags: [Games]
+      responses:
+        '200':
+          description: List of games
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Game'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    post:
+      summary: Create a new game
+      operationId: createGame
+      tags: [Games]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameCreate'
+      responses:
+        '201':
+          description: Game created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /games/{gameId}:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    get:
+      summary: Get game details
+      operationId: getGame
+      tags: [Games]
+      responses:
+        '200':
+          description: Game details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      summary: Update game
+      operationId: updateGame
+      tags: [Games]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameUpdate'
+      responses:
+        '200':
+          description: Game updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      summary: Delete game
+      operationId: deleteGame
+      tags: [Games]
+      responses:
+        '204':
+          description: Game deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ========== AGENTS ==========
+  /games/{gameId}/agents:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    get:
+      summary: List agents for game
+      operationId: listAgents
+      tags: [Agents]
+      responses:
+        '200':
+          description: List of agents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Agent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    post:
+      summary: Create agent
+      operationId: createAgent
+      tags: [Agents]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentCreate'
+      responses:
+        '201':
+          description: Agent created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Agent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /games/{gameId}/agents/{agentId}:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+      - $ref: '#/components/parameters/agentId'
+
+    get:
+      summary: Get agent
+      operationId: getAgent
+      tags: [Agents]
+      responses:
+        '200':
+          description: Agent details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Agent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      summary: Update agent
+      operationId: updateAgent
+      tags: [Agents]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentUpdate'
+      responses:
+        '200':
+          description: Agent updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Agent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      summary: Delete agent
+      operationId: deleteAgent
+      tags: [Agents]
+      responses:
+        '204':
+          description: Agent deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ========== WORLD ==========
+  /games/{gameId}/world:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    get:
+      summary: Get world settings
+      operationId: getWorld
+      tags: [World]
+      responses:
+        '200':
+          description: World settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/World'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      summary: Update world settings
+      operationId: updateWorld
+      tags: [World]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorldUpdate'
+      responses:
+        '200':
+          description: World updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/World'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ========== ACTIONS (Gameplay) ==========
+  /games/{gameId}/actions:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    post:
+      summary: Submit player action
+      operationId: submitAction
+      tags: [Gameplay]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlayerAction'
+      responses:
+        '201':
+          description: Action queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ========== EVENTS (Polling) ==========
+  /games/{gameId}/events:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    get:
+      summary: Poll for new events
+      operationId: pollEvents
+      tags: [Gameplay]
+      parameters:
+        - name: since
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Last event ID received (use '0' for initial poll)
+        - name: playerId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Event list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventsResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ========== COMMUNITY ==========
+  /community/games:
+    get:
+      summary: Browse community games
+      operationId: listCommunityGames
+      tags: [Community]
+      parameters:
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [trending, rated, newest]
+            default: trending
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: List of community games
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  games:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CommunityGame'
+                  total:
+                    type: integer
+
+  /community/games/{gameId}:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    get:
+      summary: Get community game details
+      operationId: getCommunityGame
+      tags: [Community]
+      responses:
+        '200':
+          description: Community game details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommunityGame'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /community/games/{gameId}/rate:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    post:
+      summary: Rate a game
+      operationId: rateGame
+      tags: [Community]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating:
+                  type: number
+                  minimum: 1
+                  maximum: 5
+      responses:
+        '200':
+          description: Rating submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  averageRating:
+                    type: number
+                  totalRatings:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /community/games/{gameId}/fork:
+    parameters:
+      - $ref: '#/components/parameters/gameId'
+
+    post:
+      summary: Fork a game
+      operationId: forkGame
+      tags: [Community]
+      responses:
+        '201':
+          description: Game forked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ========== TEMPLATES ==========
+  /templates/agents:
+    get:
+      summary: List agent templates
+      operationId: listAgentTemplates
+      tags: [Templates]
+      responses:
+        '200':
+          description: Agent templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AgentTemplate'
+
+components:
+  # ========== PARAMETERS ==========
+  parameters:
+    gameId:
+      name: gameId
+      in: path
+      required: true
+      schema:
+        type: string
+
+    agentId:
+      name: agentId
+      in: path
+      required: true
+      schema:
+        type: string
+
+  # ========== SCHEMAS ==========
+  schemas:
+    # ----- Game -----
+    Game:
+      type: object
+      required: [id, title, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        genre:
+          type: string
+        mechanics:
+          $ref: '#/components/schemas/GameMechanics'
+        world:
+          $ref: '#/components/schemas/World'
+        agents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Agent'
+        lastPlayed:
+          type: string
+          format: date-time
+        playTime:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    GameCreate:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        genre:
+          type: string
+        mechanics:
+          $ref: '#/components/schemas/GameMechanics'
+        world:
+          $ref: '#/components/schemas/WorldUpdate'
+        agents:
+          type: array
+          items:
+            $ref: '#/components/schemas/AgentCreate'
+
+    GameUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        genre:
+          type: string
+        mechanics:
+          $ref: '#/components/schemas/GameMechanics'
+
+    GameMechanics:
+      type: object
+      properties:
+        combat:
+          type: boolean
+        inventory:
+          type: boolean
+        dialogue:
+          type: boolean
+        exploration:
+          type: boolean
+
+    # ----- Agent -----
+    Agent:
+      type: object
+      required: [id, name, role]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        personality:
+          type: string
+        goals:
+          type: array
+          items:
+            type: string
+        knowledge:
+          type: array
+          items:
+            type: string
+
+    AgentCreate:
+      type: object
+      required: [name, role]
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        personality:
+          type: string
+        goals:
+          type: array
+          items:
+            type: string
+        knowledge:
+          type: array
+          items:
+            type: string
+
+    AgentUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        personality:
+          type: string
+        goals:
+          type: array
+          items:
+            type: string
+        knowledge:
+          type: array
+          items:
+            type: string
+
+    AgentTemplate:
+      type: object
+      required: [id, name, role]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        personality:
+          type: string
+        goals:
+          type: array
+          items:
+            type: string
+        knowledge:
+          type: array
+          items:
+            type: string
+
+    # ----- World -----
+    World:
+      type: object
+      properties:
+        setting:
+          type: string
+        timePeriod:
+          type: string
+        tone:
+          type: string
+        rules:
+          type: array
+          items:
+            type: string
+
+    WorldUpdate:
+      type: object
+      properties:
+        setting:
+          type: string
+        timePeriod:
+          type: string
+        tone:
+          type: string
+        rules:
+          type: array
+          items:
+            type: string
+
+    # ----- Gameplay -----
+    PlayerAction:
+      type: object
+      required: [playerId, action]
+      properties:
+        playerId:
+          type: string
+        action:
+          type: string
+          description: Natural language player input
+        context:
+          type: object
+          properties:
+            location:
+              type: string
+            inventory:
+              type: array
+              items:
+                type: string
+
+    ActionResponse:
+      type: object
+      properties:
+        actionId:
+          type: string
+        status:
+          type: string
+          enum: [queued, processing]
+
+    GameEvent:
+      type: object
+      required: [id, type, content, timestamp]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [agent_response, action_result, system_message, game_state_update]
+        content:
+          type: string
+        agent:
+          type: string
+          nullable: true
+        timestamp:
+          type: string
+          format: date-time
+
+    EventsResponse:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/GameEvent'
+        lastEventId:
+          type: string
+        hasMore:
+          type: boolean
+
+    # ----- Community -----
+    CommunityGame:
+      type: object
+      required: [id, title, creator]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        genre:
+          type: string
+        creator:
+          type: string
+        plays:
+          type: integer
+        likes:
+          type: integer
+        rating:
+          type: number
+        featured:
+          type: boolean
+        mechanics:
+          $ref: '#/components/schemas/GameMechanics'
+        world:
+          $ref: '#/components/schemas/World'
+        agents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Agent'
+        createdAt:
+          type: string
+          format: date-time
+
+    # ----- Error -----
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+
+  # ========== RESPONSES ==========
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

@@ -1,12 +1,12 @@
 // Core domain types
 
 export interface Agent {
-  id: number;
+  id: string;
   name: string;
   role: string;
   personality?: string;
-  goal?: string;
-  knowledge?: string;
+  goals?: string[];
+  knowledge?: string[];
   avatar?: string;
   dialogues?: unknown[];
 }
@@ -15,11 +15,11 @@ export interface World {
   setting: string;
   timePeriod: string;
   tone: string;
-  rules: string;
+  rules?: string[];
 }
 
 export interface Location {
-  id: number;
+  id: string;
   name: string;
   description: string;
   connections?: string[];
@@ -27,7 +27,7 @@ export interface Location {
 }
 
 export interface DialogueNode {
-  id: number;
+  id: string;
   text: string;
   speaker?: string;
   choices?: DialogueChoice[];
@@ -35,11 +35,11 @@ export interface DialogueNode {
 
 export interface DialogueChoice {
   text: string;
-  nextNodeId?: number;
+  nextNodeId?: string;
 }
 
 export interface Game {
-  id: number;
+  id: string;
   title: string;
   description: string;
   genre: string;
@@ -48,17 +48,17 @@ export interface Game {
   agents: Agent[];
   locations?: Location[];
   dialogueTree?: DialogueNode[];
-  lastPlayed?: Date;
+  lastPlayed?: string;
   playTime?: string;
   createdAt?: string;
   updatedAt?: string;
 }
 
 export interface GameMechanics {
-  combatEnabled: boolean;
-  inventoryEnabled: boolean;
-  dialogueHeavy: boolean;
-  explorationEnabled: boolean;
+  combat?: boolean;
+  inventory?: boolean;
+  dialogue?: boolean;
+  exploration?: boolean;
 }
 
 // Message types for GamePlayer
@@ -67,15 +67,15 @@ export type ConversationChannel = 'public' | 'private' | 'overheard';
 export type MessageType = 'system' | 'user' | 'agent' | 'action' | 'error';
 
 export interface GameMessage {
-  id: number;
+  id: string;
   type: MessageType;
   channel: ConversationChannel;
   content?: string;
   text?: string;
   agent?: string;
   agentName?: string;
-  agentId?: number;
-  timestamp: number | Date;
+  agentId?: string;
+  timestamp: string | number;
   isVisible: boolean;
 }
 
@@ -96,12 +96,12 @@ export interface CommunityGame extends Omit<Game, 'lastPlayed' | 'playTime'> {
   rating: number;
   tags?: string[];
   featured?: boolean;
-  publishedDate?: Date;
+  publishedDate?: string;
 }
 
 // UI state types
 export interface WizardStep {
-  id: number;
+  id: string | number;
   name: string;
   description: string;
 }
