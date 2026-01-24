@@ -19,6 +19,29 @@ const FILTER_OPTIONS: FilterOption[] = [
 export function CommunityGames({ onSelectGame }: CommunityGamesProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('trending');
+  const [likedGames, setLikedGames] = useState<Set<string>>(new Set());
+
+  const handleLike = (gameId: string) => {
+    setLikedGames((prev) => {
+      const next = new Set(prev);
+      if (next.has(gameId)) {
+        next.delete(gameId);
+      } else {
+        next.add(gameId);
+      }
+      return next;
+    });
+  };
+
+  const handleShare = async (game: CommunityGame) => {
+    const shareUrl = `${window.location.origin}/games/${game.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      // Fallback for older browsers
+      console.log('Share URL:', shareUrl);
+    }
+  };
 
   const communityGames = COMMUNITY_GAMES;
 
@@ -105,8 +128,9 @@ export function CommunityGames({ onSelectGame }: CommunityGamesProps) {
               game={game}
               variant="community"
               onPlay={() => onSelectGame(game)}
-              onLike={() => {}}
-              onShare={() => {}}
+              onLike={() => handleLike(game.id)}
+              onShare={() => handleShare(game)}
+              isLiked={likedGames.has(game.id)}
             />
           ))}
         </div>

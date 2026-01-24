@@ -14,6 +14,7 @@ interface GameCardProps {
   onDelete?: () => void;
   onLike?: () => void;
   onShare?: () => void;
+  isLiked?: boolean;
   className?: string;
 }
 
@@ -25,6 +26,7 @@ export function GameCard({
   onDelete,
   onLike,
   onShare,
+  isLiked = false,
   className = ''
 }: GameCardProps) {
   const isCommunityGame = 'creator' in game;
@@ -160,12 +162,19 @@ export function GameCard({
               </Button>
             )}
             {onLike && (
-              <Button variant="outline" size="icon" onClick={onLike} className="border-purple-300 hover:bg-purple-50">
-                <Heart className="size-4" />
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={onLike}
+                aria-label="Like game"
+                data-liked={isLiked}
+                className={`border-purple-300 hover:bg-purple-50 ${isLiked ? 'bg-red-50 border-red-300' : ''}`}
+              >
+                <Heart className={`size-4 ${isLiked ? 'fill-red-500 text-red-500' : ''}`} />
               </Button>
             )}
             {onShare && (
-              <Button variant="outline" size="icon" onClick={onShare} className="border-purple-300 hover:bg-purple-50">
+              <Button variant="outline" size="icon" onClick={onShare} aria-label="Share game" className="border-purple-300 hover:bg-purple-50">
                 <Share2 className="size-4" />
               </Button>
             )}
@@ -251,6 +260,7 @@ export function GameCard({
               variant="outline"
               size="icon"
               onClick={onDelete}
+              aria-label="Delete game"
               className="border-destructive text-destructive hover:bg-destructive hover:text-white"
             >
               <Trash2 className="size-4" />

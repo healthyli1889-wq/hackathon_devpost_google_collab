@@ -39,6 +39,7 @@ export function FilterButtonGroup({
             variant={isActive ? 'default' : 'outline'}
             size={size}
             onClick={() => onChange(option.id)}
+            data-active={isActive}
             className={isActive ? activeClassName : inactiveClassName}
           >
             {Icon && <Icon className="size-4 mr-2" />}

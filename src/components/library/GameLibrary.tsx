@@ -3,8 +3,19 @@ import { Play, Plus } from 'lucide-react';
 import { Input } from '../ui/input';
 import { GameCard } from '../shared/GameCard';
 import { GradientButton } from '../shared/GradientButton';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '../ui/alert-dialog';
 import { SAMPLE_GAMES } from '@/data/mockGames';
 import { BORDERS } from '@/constants';
+import { Game } from '@/types';
 
 interface GameLibraryProps {
   onSelectGame: (game: any) => void;
@@ -12,8 +23,20 @@ interface GameLibraryProps {
 }
 
 export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
-  const [games] = useState(SAMPLE_GAMES);
+  const [games, setGames] = useState(SAMPLE_GAMES);
   const [searchQuery, setSearchQuery] = useState('');
+  const [gameToDelete, setGameToDelete] = useState<Game | null>(null);
+
+  const handleDeleteGame = (game: Game) => {
+    setGameToDelete(game);
+  };
+
+  const confirmDelete = () => {
+    if (gameToDelete) {
+      setGames((prev) => prev.filter((g) => g.id !== gameToDelete.id));
+      setGameToDelete(null);
+    }
+  };
 
   const filteredGames = games.filter(
     (game) =>
@@ -51,10 +74,7 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
             game={game}
             variant="library"
             onPlay={() => onSelectGame(game)}
-            onDelete={() => {
-              // Delete handler can be implemented
-              console.log('Delete game:', game.id);
-            }}
+            onDelete={() => handleDeleteGame(game)}
           />
         ))}
       </div>
@@ -73,6 +93,23 @@ export function GameLibrary({ onSelectGame, onCreateNew }: GameLibraryProps) {
           </GradientButton>
         </div>
       )}
+
+      <AlertDialog open={!!gameToDelete} onOpenChange={(open) => !open && setGameToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete "{gameToDelete?.title}". This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
