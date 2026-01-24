@@ -1,4 +1,4 @@
-study specs/plan-a-loose-code-refactor.md to learn about the specifications, use up to 500 parallel subagent the explore the codebase. Then pick the top most priority item to work one
+study specs/plan-b-api-contract.md to learn about the specifications, use up to 500 parallel subagent the explore the codebase. Then pick the top most priority item to work one
 
 # Guidelines
 You should always follow these guidelines
