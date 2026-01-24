@@ -10,11 +10,13 @@
 - Like: Toggle state with Set-based management, filled heart indicator
 - Share: Clipboard API with fallback
 
-## Medium Priority
+## Completed (cont.)
 
-### 3. AppHeader buttons (AppHeader.tsx)
-- Settings and Profile buttons have no onClick handlers
-- Need: Wire up to navigation or modals
+### 3. AppHeader buttons - DONE
+- Added dropdown menus for Settings and Profile buttons
+- Settings: Theme, About menu items
+- Profile: Guest User label, Sign In menu item
+- Implemented with existing DropdownMenu components
 
 ## Low Priority
 

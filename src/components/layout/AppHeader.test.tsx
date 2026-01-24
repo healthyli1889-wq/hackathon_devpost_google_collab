@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { AppHeader } from './AppHeader';
 import { SidebarProvider } from '../ui/sidebar';
 
@@ -22,5 +23,29 @@ describe('AppHeader', () => {
     renderWithSidebar(<AppHeader />);
     expect(screen.getByRole('button', { name: /settings/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /profile/i })).toBeInTheDocument();
+  });
+
+  it('opens settings dropdown when clicking settings button', async () => {
+    const user = userEvent.setup();
+    renderWithSidebar(<AppHeader />);
+    const settingsButton = screen.getByRole('button', { name: /settings/i });
+    await user.click(settingsButton);
+
+    await waitFor(() => {
+      expect(screen.getByText('Theme')).toBeInTheDocument();
+      expect(screen.getByText('About')).toBeInTheDocument();
+    });
+  });
+
+  it('opens profile dropdown when clicking profile button', async () => {
+    const user = userEvent.setup();
+    renderWithSidebar(<AppHeader />);
+    const profileButton = screen.getByRole('button', { name: /profile/i });
+    await user.click(profileButton);
+
+    await waitFor(() => {
+      expect(screen.getByText('Guest User')).toBeInTheDocument();
+      expect(screen.getByText('Sign In')).toBeInTheDocument();
+    });
   });
 });

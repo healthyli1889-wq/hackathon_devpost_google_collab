@@ -1,6 +1,14 @@
-import { Gamepad2, Settings, User } from 'lucide-react';
+import { Gamepad2, Settings, User, Palette, Info, LogIn } from 'lucide-react';
 import { Button } from '../ui/button';
 import { SidebarTrigger } from '../ui/sidebar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
 import { GRADIENTS, BORDERS } from '../../constants';
 
 export function AppHeader() {
@@ -22,12 +30,41 @@ export function AppHeader() {
 
         {/* Right side: user actions */}
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" aria-label="Settings">
-            <Settings className="size-5" />
-          </Button>
-          <Button variant="ghost" size="icon" aria-label="Profile">
-            <User className="size-5" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Settings">
+                <Settings className="size-5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Settings</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <Palette className="size-4" />
+                Theme
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Info className="size-4" />
+                About
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Profile">
+                <User className="size-5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Guest User</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <LogIn className="size-4" />
+                Sign In
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>
