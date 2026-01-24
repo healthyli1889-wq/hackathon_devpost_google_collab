@@ -145,5 +145,5 @@ export interface AgentConversationViewerProps {
 // Filter types
 export type FilterType = 'trending' | 'top-rated' | 'newest' | 'most-liked';
 
-// Tab types
-export type AppTab = 'home' | 'create' | 'power' | 'play' | 'library' | 'community';
+// Tab types (community-first navigation - no home)
+export type AppTab = 'community' | 'library' | 'create' | 'power' | 'play';

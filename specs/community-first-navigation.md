@@ -116,3 +116,24 @@ The existing `/src/components/ui/sidebar.tsx` handles this automatically:
 7. **Keyboard:** Ctrl/Cmd+B toggles sidebar
 8. **Back buttons:** Creating wizard/Power Editor "back" goes to Community
 9. **Library create:** "Create New Game" in Library opens Quick Create
+
+---
+
+## Implementation Status: ✅ COMPLETE
+
+**Files Created:**
+- `/src/hooks/useSidebarPreference.ts` - localStorage persistence hook
+- `/src/hooks/useSidebarPreference.test.ts` - 6 tests passing
+- `/src/components/layout/AppHeader.tsx` - Minimal header with sidebar trigger
+- `/src/components/layout/AppHeader.test.tsx` - 3 tests passing
+- `/src/components/layout/AppSidebar.tsx` - Collapsible sidebar with nav + create tools
+- `/src/components/layout/AppSidebar.test.tsx` - 7 tests passing
+- `/src/components/layout/index.ts` - Barrel export
+
+**Files Modified:**
+- `/src/App.tsx` - Restructured with SidebarProvider, removed Home, default to Community
+- `/src/types/index.ts` - Updated AppTab type (removed 'home')
+- `/src/test/setup.ts` - Added matchMedia mock for testing
+
+**Test Results:** 22 tests passing
+**Build:** Success
